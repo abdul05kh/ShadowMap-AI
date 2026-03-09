@@ -1,0 +1,59 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  ShadowMap AI — Production Dependencies  v5.0
+#  Illegal Sand Mining Intelligence Platform
+#  Ministry of Mines · Government of India
+# ══════════════════════════════════════════════════════════════════════════════
+#  Install:  pip install -r requirements.txt
+#
+#  GDAL (optional – only for raw GeoTIFF processing):
+#    Ubuntu:  sudo apt install libgdal-dev gdal-bin && pip install gdal
+#    All ShadowMap modules include offline fallbacks — GDAL is NOT required.
+# ══════════════════════════════════════════════════════════════════════════════
+
+# ── Web framework ──────────────────────────────────────────────────────────────
+fastapi==0.110.0
+uvicorn[standard]==0.29.0
+pydantic==2.6.4
+python-multipart==0.0.9
+python-dotenv==1.0.1          # Loads GROK_API_KEY from .env
+
+# ── HTTP client ────────────────────────────────────────────────────────────────
+httpx==0.27.0                 # Async HTTP for xAI Grok API calls
+aiofiles>=23.2.1              # Async file I/O for background satellite processing
+
+# ── Numerical & Machine Learning ───────────────────────────────────────────────
+numpy==1.26.4
+pandas==2.2.1
+scikit-learn>=1.4.0           # DBSCAN · GradientBoostingClassifier · StandardScaler
+xgboost==2.0.3                # XGBoost risk classifier (optional – falls back to sklearn GBM)
+joblib>=1.3.0                 # Model serialisation: risk_model.pkl + scaler.pkl
+scipy==1.12.0                 # ODE solver for Lane-Schumm river collapse physics model
+shap==0.45.0                  # SHAP feature attribution (XAI for enforcement reports)
+
+# ── Satellite / Geospatial ─────────────────────────────────────────────────────
+pystac-client>=0.7.0          # STAC API client for Microsoft Planetary Computer
+planetary-computer>=0.5.1     # Planetary Computer token signing (Sentinel-2 L2A)
+rasterio==1.3.9               # GeoTIFF band reading (B03/B08/B11/B12 for NDWI)
+geopandas==0.14.3             # Geospatial DataFrames for river segment geometries
+shapely==2.0.3                # Geometry: Point, LineString, Polygon operations
+pyproj==3.6.1                 # Coordinate reference system transformations
+Pillow==10.3.0                # Image processing for satellite tile generation
+
+# ── Road Network / Raid Planning ───────────────────────────────────────────────
+osmnx>=1.9.0                  # OpenStreetMap road network + Dijkstra route planning
+networkx==3.2.1               # Graph algorithms for cluster network topology
+
+# ── Security / Auth ────────────────────────────────────────────────────────────
+python-jose>=3.3.0            # JWT token support for ministry auth integration
+passlib>=1.7.4                # Password hashing
+
+# ── Deep learning (optional) ──────────────────────────────────────────────────
+# tensorflow==2.16.1          # Full TF with GPU support (production LSTM)
+# tflite-runtime>=2.14.0      # Lightweight inference only (field devices / Raspberry Pi)
+
+# ── Earth Engine (optional — ISRO / GEE integration) ──────────────────────────
+# earthengine-api==0.1.396    # Requires GEE account + gcloud auth
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest>=8.0.0
+pytest-asyncio>=0.23.0

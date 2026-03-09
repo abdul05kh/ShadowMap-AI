@@ -1,0 +1,125 @@
+# ══════════════════════════════════════════════════════════════════
+#  ShadowMap AI — .gitignore
+#  National Illegal Mining Intelligence Platform
+# ══════════════════════════════════════════════════════════════════
+
+
+# ── Secrets & API Keys ────────────────────────────────────────────
+.env
+.env.*
+!_env                    # keep the template (no real keys inside)
+*.key
+gee-key.json
+service-account.json
+*_credentials.json
+
+
+# ── Python ────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+.Python
+
+# Type checking / linting
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+
+# ── Machine Learning ──────────────────────────────────────────────
+models/
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.tflite
+*.onnx
+*.pt
+*.pth
+checkpoints/
+runs/
+mlruns/
+wandb/
+
+
+# ── Data & Cache ──────────────────────────────────────────────────
+data/
+cache/
+*.geojson
+*.tif
+*.tiff
+*.nc
+*.hdf5
+*.csv
+*.parquet
+tile_cache/
+satellite_cache/
+
+
+# ── Node.js ───────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm
+.yarn/
+
+
+# ── IDE & Editor ──────────────────────────────────────────────────
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+
+# ── Logs ──────────────────────────────────────────────────────────
+*.log
+logs/
+shadowmap.log
+
+
+# ── Docker ────────────────────────────────────────────────────────
+.dockerignore
+
+
+# ── OS ────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+
+# ── Temporary files ───────────────────────────────────────────────
+*.tmp
+*.temp
+*.bak
+*.orig
