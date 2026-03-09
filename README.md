@@ -174,8 +174,8 @@ SHADOWMAP-AI/
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/YOUR_USERNAME/shadowmap-ai.git
-cd shadowmap-ai
+git clone https://github.com/abdul05kh/ShadowMap-AI.git
+cd ShadowMap-AI
 ```
 
 ### 2. Create virtual environment
